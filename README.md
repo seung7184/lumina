@@ -1,12 +1,8 @@
-# Lumina · Source-based research briefs
+# Lumina
 
-Lumina turns source material into English or Korean briefs, study notes and decision memos. Each source is split into indexed segments so a reader can check which passage a generated claim cites.
+When I read a summary in Korean or English, I want to be able to check the original wording. Lumina splits the source into numbered passages and asks Gemini to cite them in the brief. I can then read the passage alongside the summary.
 
-## Follow a claim through the code
-
-1. The [generation route](src/app/api/generate/route.ts) accepts source segments, a document template and an output language. The executive brief prompt asks for citations in the overview and evidence for confidence ratings.
-2. The [citation audit](src/lib/future/citation-audit.ts) checks references in a deterministic brief against known citation and segment IDs. Its [test cases](src/lib/future/citation-audit.test.ts) show how broken references are reported.
-3. A valid reference identifies a passage. A reader still needs to check whether the passage supports the claim. The [workspace](src/app/workspace/page.tsx) is the entry point for reviewing the material.
+The [generation route](src/app/api/generate/route.ts) shows the prompts for briefs, study notes and decision memos. A separate [citation check](src/lib/future/citation-audit.ts) catches broken references in deterministic briefs. A citation can point to a real passage and still misrepresent it. That part needs a reader.
 
 ## Run locally
 
@@ -15,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open [the workspace](http://localhost:3000/workspace). For live Gemini generation, copy [.env.example](.env.example) to `.env.local` and set `GEMINI_API_KEY`. Use sample or public text when trying a provider-backed request.
+Open [the workspace](http://localhost:3000/workspace). For live Gemini generation, copy [.env.example](.env.example) to `.env.local` and set `GEMINI_API_KEY`. Live requests send the supplied passages to Gemini.
 
 ## Checks
 
