@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lumina · Source-based research briefs
 
-## Getting Started
+Lumina turns source material into English or Korean briefs, study notes and decision memos. Each source is split into indexed segments so a reader can check which passage a generated claim cites.
 
-First, run the development server:
+## Follow a claim through the code
+
+1. The [generation route](src/app/api/generate/route.ts) accepts source segments, a document template and an output language. The executive brief prompt asks for citations in the overview and evidence for confidence ratings.
+2. The [citation audit](src/lib/future/citation-audit.ts) checks references in a deterministic brief against known citation and segment IDs. Its [test cases](src/lib/future/citation-audit.test.ts) show how broken references are reported.
+3. A valid reference identifies a passage. A reader still needs to check whether the passage supports the claim. The [workspace](src/app/workspace/page.tsx) is the entry point for reviewing the material.
+
+## Run locally
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [the workspace](http://localhost:3000/workspace). For live Gemini generation, copy [.env.example](.env.example) to `.env.local` and set `GEMINI_API_KEY`. Use sample or public text when trying a provider-backed request.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run typecheck
+npm test
+npm run lint
+```
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The [end-to-end suite](e2e/workspace.spec.ts) covers the workspace, with separate [accessibility checks](e2e/accessibility.spec.ts).
